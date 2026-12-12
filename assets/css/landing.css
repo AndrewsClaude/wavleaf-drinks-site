@@ -2,7 +2,7 @@
  * WAVLEAF one-page landing — deltas only.
  *
  * The design system is NOT duplicated here: index.html loads
- * ../wavleaf-theme/assets/css/main.css directly, so the WordPress theme
+ based on the project CSS design tokens
  * stylesheet stays the single source of truth for colours, type, layout and
  * components. Only one-page-specific rules belong in this file.
  */
