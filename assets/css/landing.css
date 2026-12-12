@@ -1,0 +1,115 @@
+/*
+ * WAVLEAF one-page landing — deltas only.
+ *
+ * The design system is NOT duplicated here: index.html loads
+ * ../wavleaf-theme/assets/css/main.css directly, so the WordPress theme
+ * stylesheet stays the single source of truth for colours, type, layout and
+ * components. Only one-page-specific rules belong in this file.
+ */
+
+/* Inline SVG sprite host */
+.svg-sprite {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+/* Header: mark the section currently in view */
+.site-nav__list a.is-active::after {
+	transform: scaleX(1);
+}
+
+.site-nav__list a.is-active {
+	color: var(--green);
+}
+
+/* Mobile panel: one state class instead of a class plus a `hidden` attribute.
+   visibility/pointer-events keep the closed panel out of the way and out of
+   the tab order without killing the open/close transition. */
+.mobile-panel {
+	visibility: hidden;
+	pointer-events: none;
+	/* Hide only after the fade-out finishes. */
+	transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
+}
+
+.mobile-panel.is-open {
+	visibility: visible;
+	pointer-events: auto;
+	transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0s;
+}
+
+/* Flavour card details: the summary inherits the theme's link styling,
+   so only the details/summary specifics are overridden here. */
+.flavour-card__details {
+	width: 100%;
+	margin-top: auto;
+	padding-top: 14px;
+}
+
+.flavour-card__more {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	cursor: pointer;
+}
+
+.flavour-card__more::-webkit-details-marker {
+	display: none;
+}
+
+.flavour-card__more::marker {
+	content: "";
+}
+
+.flavour-card__details[open] .flavour-card__more svg {
+	transform: rotate(90deg);
+}
+
+.flavour-card__detail {
+	margin: 14px 0 0;
+	padding-top: 14px;
+	border-top: 1px solid var(--line);
+	font-size: 0.89rem;
+	line-height: 1.58;
+	color: var(--ink-soft);
+}
+
+/* Footer: brand plus two link columns on desktop; the theme's own responsive
+   rules still handle tablet and mobile. */
+@media (min-width: 901px) {
+	.footer-top {
+		grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 0.7fr));
+	}
+}
+
+@media (max-width: 900px) {
+	.footer-brand {
+		grid-column: 1 / -1;
+	}
+}
+
+/* Small one-page adjustments to shared components */
+.stockist-empty h3 {
+	margin: 0 0 12px;
+	font-size: clamp(1.6rem, 1.35rem + 1.1vw, 2.2rem);
+}
+
+/* form.html — standalone enquiry page: the same section, one column. */
+.enquiry--solo {
+	grid-template-columns: minmax(0, 640px);
+	justify-content: start;
+}
+
+.enquiry--solo .enquiry__intro h1 {
+	font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem);
+}
+
+#enquiry-form .notice {
+	margin: 20px 0 0;
+}
+
+#our-story .story-closing {
+	margin-top: clamp(36px, 5vw, 64px);
+}

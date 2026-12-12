@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Stockist enquiry — WAVLEAF</title>
+	<meta name="description" content="Become a WAVLEAF stockist: tell us a little about your business and we will get back to you.">
+	<!-- Shared design system: single source of truth is the WordPress theme stylesheet. -->
+	<link rel="stylesheet" href="../wavleaf-theme/assets/css/main.css">
+	<link rel="stylesheet" href="assets/css/landing.css">
+	<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+	<symbol id="icon-leaf" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M20 6c8.6 5.6 13 11.2 13 17a13 13 0 0 1-26 0C7 17.2 11.4 11.6 20 6Z" fill="currentColor" opacity=".12" stroke="none"/>
+		<path d="M20 6c8.6 5.6 13 11.2 13 17a13 13 0 0 1-26 0C7 17.2 11.4 11.6 20 6Z"/>
+		<path d="M12 23c3-3 6 3 8.5 0S26 26 29 23"/>
+	</symbol>
+	<symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+		<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>
+	</symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+	<div class="container site-header__inner">
+		<a class="brand" href="index.html">
+			<span class="brand__mark" aria-hidden="true"><svg><use href="#icon-leaf"></use></svg></span>
+			<span class="brand__name">WAVLEAF</span>
+		</a>
+	</div>
+</header>
+
+<main id="main">
+	<section class="section section--sage-soft" id="stockist-enquiry">
+		<div class="container enquiry enquiry--solo">
+			<div class="enquiry__intro">
+				<p class="eyebrow">Stockist enquiry</p>
+				<h1>Want to stock WAVLEAF?</h1>
+				<p>Interested in becoming a stockist? Tell us a little about your business and we’ll be happy to hear from you.</p>
+			</div>
+
+			<div class="form-card">
+				<!-- Connect Google Sheets: paste the Apps Script web-app URL into
+					data-gsheet-endpoint and see google-sheets/README.md. While it
+					reads "PASTE-", the form validates but stores nothing. Each
+					field name below equals a column header in the sheet. -->
+				<form id="enquiry-form" novalidate data-gsheet-endpoint="PASTE-APPS-SCRIPT-URL" data-gsheet-secret="">
+					<div class="form-grid">
+						<div class="field">
+							<label for="enquiry-name">Your name <span class="req">*</span></label>
+							<input type="text" id="enquiry-name" name="name" autocomplete="name" required minlength="2"
+								data-error="Please enter your name." aria-describedby="enquiry-name-error">
+							<p class="field__error" id="enquiry-name-error" hidden></p>
+						</div>
+
+						<div class="field">
+							<label for="enquiry-business">Business name <span class="req">*</span></label>
+							<input type="text" id="enquiry-business" name="business" autocomplete="organization" required minlength="2"
+								data-error="Please enter your business name." aria-describedby="enquiry-business-error">
+							<p class="field__error" id="enquiry-business-error" hidden></p>
+						</div>
+
+						<div class="field field--full">
+							<label for="enquiry-email">Email <span class="req">*</span></label>
+							<input type="email" id="enquiry-email" name="email" autocomplete="email" required
+								data-error="Please enter a valid email address." aria-describedby="enquiry-email-error">
+							<p class="field__error" id="enquiry-email-error" hidden></p>
+						</div>
+
+						<div class="field field--full">
+							<label for="enquiry-message">Message <span class="req">*</span></label>
+							<textarea id="enquiry-message" name="message" rows="5" required minlength="10"
+								data-error="Please tell us about your business (at least 10 characters)."
+								aria-describedby="enquiry-message-error"
+								placeholder="A little about your business, where you are and what you’re looking for."></textarea>
+							<p class="field__error" id="enquiry-message-error" hidden></p>
+						</div>
+
+						<div class="hp-field" aria-hidden="true">
+							<label for="enquiry-company-url">Leave this field empty</label>
+							<input type="text" id="enquiry-company-url" name="company_url" tabindex="-1" autocomplete="off">
+						</div>
+
+						<div class="form-actions">
+							<button type="submit" class="btn">
+								<svg aria-hidden="true"><use href="#icon-mail"></use></svg>
+								Send enquiry
+							</button>
+							<p class="form-note">We only use your details to reply to this enquiry.</p>
+						</div>
+					</div>
+
+					<p class="notice notice--success" data-form-status role="status" hidden></p>
+				</form>
+			</div>
+
+			<p><a class="link-arrow" href="index.html">Back to the full page</a></p>
+		</div>
+	</section>
+</main>
+
+<script src="assets/js/gsheet-form.js" defer></script>
+</body>
+</html>
